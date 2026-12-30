@@ -15,11 +15,6 @@ Hooks.once('tokenActionHudCoreApiReady', async (coreModule) => {
         async handleActionClick (event, encodedValue) {
             const [actionTypeId, actionId] = encodedValue.split('|')
 
-            const renderable = ['item']
-            if (renderable.includes(actionTypeId) && this.isRenderItem()) {
-                return this.doRenderItem(this.actor, actionId)
-            }
-
             const knownCharacters = ['character']
 
             // If single actor is selected
@@ -122,7 +117,7 @@ Hooks.once('tokenActionHudCoreApiReady', async (coreModule) => {
         }
 
         #findEfeito(actor, actionId) {
-            return actor.effects.find(effect => effect.statuses.every(status => status === actionId));
+            return actor.effects.find(effect => effect.statuses.size === 1 && effect.statuses.has(actionId));
         }
 
         /**

@@ -17,7 +17,7 @@ Hooks.once('tokenActionHudCoreApiReady', async (coreModule) => {
          */a
         async buildSystemActions (groupIds) {
             // Set actor and token variables
-            this.actors = (!this.actor) ? this._getActors() : [this.actor]
+            this.actors = (!this.actor) ? coreModule.api.Utils.getControlledActors().filter(actor => actor) : [this.actor]
             this.actorType = this.actor?.type
 
             // Settings
